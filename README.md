@@ -10,6 +10,16 @@ The application includes a Streamlit web interface and a FastAPI backend.
 
 The deployed application allows users to upload claim documents and review extracted information, classification results, duplicate checks, policy evidence, and preliminary claim assessments.
 
+## Screenshots
+
+### 1. Application Home Page
+![Application Home Page](screenshots/01_app_home.png)
+
+### 2. Document Processing and Classification
+![Document Processing](screenshots/02_document_processing.png)
+
+### 3. Claim Assessment and Policy Evidence
+![Claim Assessment](screenshots/03_claim_assessment.png)
 ## Key Features
 
 - **Multimodal document ingestion:** Supports PDF documents, scanned PDFs, and image uploads.
