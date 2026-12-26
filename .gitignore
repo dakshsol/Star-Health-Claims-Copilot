@@ -14,7 +14,14 @@ test/
 Thumbs.db
 
 # Private claim documents, policy documents and datasets
-data/
+#data/
+# Keep claim documents and datasets private; include only policy PDFs
+data/*
+!data/policies/
+data/policies/*
+!data/policies/family_policy_wording.pdf
+!data/policies/senior_policy_wording.pdf
+!data/policies/smart_policy_wording.pdf
 
 # Generated extraction and evaluation outputs
 all_extraction_results.json
