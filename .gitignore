@@ -1,0 +1,34 @@
+﻿__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+test/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Private claim documents, policy documents and datasets
+data/
+
+# Generated extraction and evaluation outputs
+all_extraction_results.json
+classification_results.json
+extraction_test_results.json
+gold_evaluation_results.json
+m7_evaluation_results.json
+
+# Temporary debugging scripts and extracted document images
+debug_*.py
+debug_*.png
+render_*.py
+clm014_*.png
+
+# Local backups
+*.backup
+*.bak

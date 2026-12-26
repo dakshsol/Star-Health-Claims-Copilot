@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+sqlalchemy
+httpx
+tenacity
+PyMuPDF
+Pillow
+pytesseract
+opencv-python-headless
+python-dateutil
+pytest
+sentence-transformers
