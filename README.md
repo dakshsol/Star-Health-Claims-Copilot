@@ -1,15 +1,23 @@
 # Star Health Claims Copilot
 
-An AI-powered health insurance claims processing and decision-support prototype. It automates document ingestion, OCR, classification, structured information extraction, policy retrieval, claim validation, fraud indicators, and preliminary claim assessment.
+An AI-assisted, multimodal health insurance claims processing and preliminary decision-support platform. The application automates document ingestion, OCR, document classification, structured information extraction, policy evidence retrieval, financial validation, fraud indicators, and preliminary claim assessment.
+
+The application includes a Streamlit web interface and a FastAPI backend.
+
+## Live Application
+
+**Streamlit Community Cloud:** [Star Health Claims Copilot](https://star-health-claims-copilot.streamlit.app/)
+
+The deployed application allows users to upload claim documents and review extracted information, classification results, duplicate checks, policy evidence, and preliminary claim assessments.
 
 ## Key Features
 
-- **Multimodal document ingestion:** Supports PDF documents, scanned PDFs, and images.
+- **Multimodal document ingestion:** Supports PDF documents, scanned PDFs, and image uploads.
 - **OCR and text extraction:** Uses PyMuPDF and Tesseract OCR.
 - **Document classification:** Identifies invoices, discharge summaries, prescriptions, lab reports, and member ID cards.
-- **Structured extraction:** Extracts patient, policy, hospitalization, diagnosis, invoice, and line-item information.
-- **Policy retrieval:** Uses Sentence Transformers to retrieve relevant policy passages.
-- **Rules-based claim assessment:** Evaluates room-rent limits, proportionate deductions, non-payable expenses, cataract sub-limits, and copay.
+- **Structured information extraction:** Extracts patient, policy, hospitalization, diagnosis, invoice, and line-item information.
+- **Policy evidence retrieval (RAG):** Uses lightweight keyword-based retrieval to find relevant passages from policy wording PDFs, including source filename and page information.
+- **Rules-based claim assessment:** Evaluates room-rent limits, proportionate deductions, non-payable expenses, cataract sub-limits, and copayment.
 - **M7 rule implementation:** Handles the 1 January 2027 effective date, day-care exemptions, non-network copay, and the 30% combined copay cap.
 - **Fraud and consistency indicators:** Detects duplicate bills, impossible dates, invoice arithmetic mismatches, and member/patient name or age inconsistencies.
 - **Evaluation API:** Supports claim submission and asynchronous status retrieval.
@@ -17,15 +25,19 @@ An AI-powered health insurance claims processing and decision-support prototype.
 
 ## Technology Stack
 
-- Python 3.13
-- FastAPI and Uvicorn
-- PyMuPDF
-- Tesseract OCR
-- Pillow and OpenCV
-- Sentence Transformers (`all-MiniLM-L6-v2`)
-- Ollama and Qwen2.5-VL (optional standalone fallback)
-- Pydantic
-- Python unittest
+| Component | Technology |
+|---|---|
+| Language | Python 3.13 |
+| Web interface | Streamlit |
+| Backend API | FastAPI, Uvicorn |
+| PDF processing | PyMuPDF |
+| OCR | Tesseract OCR, pytesseract |
+| Image processing | Pillow, OpenCV |
+| Policy retrieval | Lightweight keyword-based retrieval |
+| Data validation | Pydantic |
+| Vision fallback | Ollama, Qwen2.5-VL (optional) |
+| Testing | Python unittest |
+| Deployment | Streamlit Community Cloud, Docker configuration |
 
 ## Project Structure
 
@@ -43,62 +55,146 @@ Star_Health_Claims_Copilot/
 │       ├── decision_engine.py
 │       └── fraud_detection.py
 ├── data/
-│   ├── claims/
-│   ├── policies/
-│   └── gold_set_20.json
+│   └── policies/
+│       ├── family_policy_wording.pdf
+│       ├── senior_policy_wording.pdf
+│       └── smart_policy_wording.pdf
 ├── tests/
 │   ├── test_m7_rules.py
 │   └── test_fraud_detection.py
+├── streamlit_app.py
 ├── evaluate_gold.py
 ├── evaluate_m7.py
 ├── requirements.txt
-├── CHANGELOG.md
+├── requirements_streamlit.txt
+├── requirements-render.txt
+├── packages.txt
+├── Dockerfile
+├── .dockerignore
 ├── ARCHITECTURE.md
+├── CHANGELOG.md
 └── README.md
 ```
 
-## Setup
+## Local Setup
 
 ### Prerequisites
 
 - Python 3.11 or later
 - Tesseract OCR installed and available in PATH
-- Ollama is optional and only required for the standalone vision fallback.
+- Git
 
-### Installation
+Ollama is optional and only required for the standalone vision fallback.
 
-Create and activate a virtual environment:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/dakshsol/Star-Health-Claims-Copilot.git
+cd Star-Health-Claims-Copilot
+```
+
+### 2. Create a virtual environment
+
+Windows PowerShell:
 
 ```powershell
 python -m venv test
 .\test\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 3. Install dependencies
+
+For the complete backend:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### Optional vision fallback
-
-Install Ollama and pull the vision model if you want to use the standalone fallback:
+For the Streamlit application:
 
 ```powershell
-ollama pull qwen2.5vl:3b
+pip install -r requirements_streamlit.txt
 ```
 
-## Run the API
+Install Tesseract OCR separately and ensure it is available in the system PATH.
 
-From the project root:
+### 4. Run the Streamlit application
+
+```powershell
+streamlit run streamlit_app.py
+```
+
+The application will be available at:
+
+```text
+http://localhost:8501
+```
+
+### 5. Run the FastAPI backend
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-Open the interactive API documentation:
+Interactive API documentation:
 
-`http://127.0.0.1:8000/docs`
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Optional vision fallback
+
+Install Ollama and pull the vision model:
+
+```powershell
+ollama pull qwen2.5vl:3b
+```
+
+The vision fallback is standalone and is not required for the deployed Streamlit workflow.
+
+## Sample Claim Processing Workflow
+
+The deployed application supports the following workflow:
+
+1. Upload claim documents, including scanned PDFs and images.
+2. Extract text using OCR and PDF processing.
+3. Classify documents into supported categories.
+4. Extract structured information from each document.
+5. Identify duplicate files and invoices.
+6. Retrieve relevant policy passages from the selected policy wording.
+7. Apply claim assessment rules and calculate applicable deductions.
+8. Display the preliminary decision, payable amount, deductions, warnings, and policy evidence.
+
+### Example workflow
+
+A sample claim was processed using five documents:
+
+| Document | Classification |
+|---|---|
+| IMG_4265.jpg | Prescription |
+| IMG_5569.jpg | Member ID card |
+| scan_01.pdf | Invoice |
+| scan_03.pdf | Discharge summary |
+| scan_05.pdf | Lab report |
+
+**Observed assessment output:**
+
+| Metric | Result |
+|---|---:|
+| Documents uploaded | 5 |
+| Successfully extracted | 5 |
+| Duplicate files | 0 |
+| Billed amount | INR 51,950 |
+| Non-payable deductions | INR 650 |
+| Preliminary payable amount | INR 51,300 |
+| Preliminary decision | Approve |
+| Policy evidence passages retrieved | 3 |
+
+The deductions in this example were INR 400 for attendant diet and INR 250 for gloves.
+
+The retrieved evidence included coverage, room-rent limits, exclusions, and copayment provisions from the Smart Health policy wording.
+
+This is an illustrative test case, not an actual insurance settlement.
 
 ## API Endpoints
 
@@ -138,7 +234,9 @@ These indicators support manual review. They do not establish fraud and do not i
 
 ## Evaluation and Test Results
 
-### Document extraction
+### Document Extraction Evaluation
+
+A dataset of 286 documents was processed.
 
 | Metric | Result |
 |---|---:|
@@ -147,7 +245,7 @@ These indicators support manual review. They do not establish fraud and do not i
 | Empty extractions | 0 |
 | Failed extractions | 0 |
 
-### Gold-set evaluation
+### Gold-Set Evaluation
 
 | Metric | Result |
 |---|---:|
@@ -163,7 +261,7 @@ Two known decision mismatches remain under review:
 
 The query outcome for CLM007 is retained as a safety-oriented manual-review result.
 
-### M7 evaluation
+### M7 Evaluation
 
 Five additional controlled scenarios were evaluated using legacy and M7 rule behavior.
 
@@ -177,15 +275,15 @@ Five additional controlled scenarios were evaluated using legacy and M7 rule beh
 
 Scenarios cover pre-cutoff inpatient treatment, explicit day-care, same-day admission and discharge, non-network copay, and the senior combined-copay cap.
 
-### Automated tests
+### Automated Tests
 
-Run the complete test suite:
+Run the test suite:
 
 ```powershell
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-Latest verified result: **9 tests passed** (5 M7 rule tests and 4 fraud detection tests).
+Latest previously verified result: **9 tests passed** (5 M7 rule tests and 4 fraud detection tests).
 
 Run the evaluation scripts:
 
@@ -202,9 +300,11 @@ See [CHANGELOG.md](CHANGELOG.md) for implementation history.
 
 ## Limitations
 
+- OCR quality depends on document image quality, resolution, and formatting. Uncertain extracted values may require manual verification.
+- Policy retrieval uses keyword matching and does not provide semantic embedding-based retrieval.
+- Policy retrieval provides supporting evidence; it does not automatically determine every decision-engine rule.
 - Evaluation jobs currently use in-memory tracking and background processing.
 - Production-grade authentication, authorization, and persistent job storage are not implemented.
-- Policy retrieval provides supporting evidence; it does not automatically determine every decision-engine rule.
 - The Qwen2.5-VL fallback is standalone and is not integrated into the complete OCR pipeline.
 - Fraud indicators require human investigation.
 - The gold evaluation still contains two known mismatches.
@@ -212,4 +312,6 @@ See [CHANGELOG.md](CHANGELOG.md) for implementation history.
 
 ## Responsible Use
 
-Star Health Claims Copilot is a prototype for preliminary claims assessment and decision support. It is not an official insurer settlement system. All claim decisions must be validated by authorized claims personnel before any real-world action.
+Star Health Claims Copilot is a prototype for preliminary claims assessment and decision support. It is not an official insurer settlement system.
+
+All extracted information, policy evidence, fraud indicators, and claim assessments must be verified by authorized claims personnel before any real-world action.
