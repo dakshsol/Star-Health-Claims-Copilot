@@ -53,37 +53,37 @@ The deployed application allows users to upload claim documents and review extra
 
 ```text
 Star_Health_Claims_Copilot/
-├── app/
-│   ├── main.py
-│   └── services/
-│       ├── classification.py
-│       ├── extraction.py
-│       ├── ocr.py
-│       ├── pdf_extractor.py
-│       ├── ollama_fallback.py
-│       ├── policy_rag.py
-│       ├── decision_engine.py
-│       └── fraud_detection.py
-├── data/
-│   └── policies/
-│       ├── family_policy_wording.pdf
-│       ├── senior_policy_wording.pdf
-│       └── smart_policy_wording.pdf
-├── tests/
-│   ├── test_m7_rules.py
-│   └── test_fraud_detection.py
-├── streamlit_app.py
-├── evaluate_gold.py
-├── evaluate_m7.py
-├── requirements.txt
-├── requirements_streamlit.txt
-├── requirements-render.txt
-├── packages.txt
-├── Dockerfile
-├── .dockerignore
-├── ARCHITECTURE.md
-├── CHANGELOG.md
-└── README.md
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ main.py
+â”‚   â””â”€â”€ services/
+â”‚       â”œâ”€â”€ classification.py
+â”‚       â”œâ”€â”€ extraction.py
+â”‚       â”œâ”€â”€ ocr.py
+â”‚       â”œâ”€â”€ pdf_extractor.py
+â”‚       â”œâ”€â”€ ollama_fallback.py
+â”‚       â”œâ”€â”€ policy_rag.py
+â”‚       â”œâ”€â”€ decision_engine.py
+â”‚       â””â”€â”€ fraud_detection.py
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ policies/
+â”‚       â”œâ”€â”€ family_policy_wording.pdf
+â”‚       â”œâ”€â”€ senior_policy_wording.pdf
+â”‚       â””â”€â”€ smart_policy_wording.pdf
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ test_m7_rules.py
+â”‚   â””â”€â”€ test_fraud_detection.py
+â”œâ”€â”€ streamlit_app.py
+â”œâ”€â”€ evaluate_gold.py
+â”œâ”€â”€ evaluate_m7.py
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ requirements_streamlit.txt
+â”œâ”€â”€ requirements-render.txt
+â”œâ”€â”€ packages.txt
+â”œâ”€â”€ Dockerfile
+â”œâ”€â”€ .dockerignore
+â”œâ”€â”€ ARCHITECTURE.md
+â”œâ”€â”€ CHANGELOG.md
+â””â”€â”€ README.md
 ```
 
 ## Local Setup
@@ -301,6 +301,10 @@ Run the evaluation scripts:
 python evaluate_gold.py
 python evaluate_m7.py
 ```
+
+## Evaluation Results
+
+See [EVALUATION_SUMMARY.md](EVALUATION_SUMMARY.md) for the gold-set evaluation metrics, M7 comparison results, and evaluation limitations.
 
 ## Architecture
 
