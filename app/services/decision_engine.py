@@ -791,10 +791,17 @@ def evaluate_claim(
 
     if warnings:
         reasons.append("Manual review required because warnings were detected.")
-    elif material_deductions:
+    elif deductions:
         reasons.append("Payable amount reduced by applicable policy deductions.")
     else:
         reasons.append("No material deductions applied.")
+
+    # if warnings:
+    #     reasons.append("Manual review required because warnings were detected.")
+    # elif material_deductions:
+    #     reasons.append("Payable amount reduced by applicable policy deductions.")
+    # else:
+    #     reasons.append("No material deductions applied.")
 
     return {
         "decision": decision,
