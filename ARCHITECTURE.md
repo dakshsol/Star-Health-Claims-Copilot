@@ -1,4 +1,4 @@
-# System Architecture — Star Health Claims Copilot
+# System Architecture â€” Star Health Claims Copilot
 
 ## 1. Overview
 
@@ -27,7 +27,7 @@ flowchart TD
     E --> F["Normalization and Validation"]
 
     F --> G["Fraud and Consistency Checks"]
-    F --> H["Policy Retrieval<br/>Sentence Transformers"]
+    F --> H["Policy Retrieval<br/>Keyword-Based Retrieval"]
 
     G --> I["Claim Decision Engine"]
     H --> I
@@ -95,12 +95,11 @@ These checks generate informational flags. A flag is not proof of fraud and does
 
 ### 3.6 Policy Retrieval
 
-- Sentence Transformers generates embeddings for policy text.
-- Relevant passages are retrieved using semantic similarity.
+- PyMuPDF extracts text from the policy PDFs.
+- A lightweight keyword-based retrieval approach identifies relevant policy passages.
 - Retrieved passages provide supporting context for policy investigation.
 
-**Current limitation:** Policy retrieval is available as a supporting component. Retrieved text is not automatically treated as an authoritative input to every calculation in the decision engine.
-
+**Current limitation:** Policy retrieval is available as a supporting component. Retrieved text is not automatically treated as an authoritative input to every calculation in the decision engine. This implementation does not use embedding-based semantic search.
 ### 3.7 Claim Decision Engine
 
 The decision engine applies configured rules for:
@@ -244,7 +243,7 @@ erDiagram
 | Image processing | Pillow, OpenCV | Image loading and preprocessing |
 | Classification | Python-based classification logic | Document categorization |
 | Structured extraction | Python extraction modules | Field extraction and normalization |
-| Embeddings | Sentence Transformers | Policy text embeddings |
+| Policy retrieval | PyMuPDF, Python keyword matching | Lightweight retrieval of relevant policy passages |
 | Vision fallback | Ollama, Qwen2.5-VL | Optional visual extraction fallback |
 | Validation | Python rules | Claim consistency checks |
 | Testing | Python unittest | Automated unit testing |
@@ -282,20 +281,21 @@ Trade-offs:
 - Complex policy interpretation may require additional human validation.
 - Rule coverage must be continuously tested.
 
-### 7.3 Local Policy Retrieval versus Managed Vector Database
+### 7.3 Keyword-Based Policy Retrieval versus Managed Vector Database
 
-**Selected approach:** Sentence Transformers with local policy retrieval.
+**Selected approach:** Lightweight keyword-based retrieval using locally extracted policy text.
 
 Advantages:
-- No dependency on a managed vector database.
-- Lower infrastructure complexity for a prototype.
-- Useful semantic search over policy passages.
+- No dependency on embedding models or a managed vector database.
+- Lower infrastructure and compute requirements.
+- Simple and reproducible retrieval for a prototype.
 
 Trade-offs:
-- Local retrieval has scalability and persistence limitations.
-- Retrieval quality depends on document chunking and embedding quality.
-- Production use requires stronger metadata filtering, versioning and evaluation.
+- Keyword matching may miss relevant passages when query wording differs from policy wording.
+- Retrieval quality depends on text extraction, normalization and keyword matching.
+- Less effective at understanding semantic relationships than embedding-based retrieval.
 
+**Production option:** Use an embedding-based retrieval system with persistent storage, metadata filtering, policy versioning and retrieval evaluation, such as Qdrant.
 ### 7.4 In-Memory Jobs versus Persistent Queue
 
 **Selected approach:** FastAPI background processing with in-memory job tracking.
