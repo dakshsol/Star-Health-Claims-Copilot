@@ -1,4 +1,4 @@
-# System Architecture â€” Star Health Claims Copilot
+# System Architecture - Star Health Claims Copilot
 
 ## 1. Overview
 
